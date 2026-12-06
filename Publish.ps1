@@ -162,8 +162,8 @@ param (
     $UseScriptDirectory=$True,
 
     ## => User Config <= ## 
-    $ProjectPath = "p3ppc.hdsfx/p3ppc.hdsfx.csproj",
-    $PackageName = "p3ppc.hdsfx",
+    $ProjectPath = "p3ppc.TheAnswer/p3ppc.TheAnswer.csproj",
+    $PackageName = "p3ppc.TheAnswer",
     $PublishOutputDir = "Publish/ToUpload",
 
     ## => User: Delta Config
@@ -180,7 +180,7 @@ param (
 
     $GameBananaItemId = 333681, # From mod page URL.
 
-    $NuGetPackageId = "p3ppc.hdsfx",
+    $NuGetPackageId = "p3ppc.TheAnswer",
     $NuGetFeedUrl = "http://packages.sewer56.moe:5000/v3/index.json",
     $NuGetAllowUnlisted = $False,
 

@@ -55,6 +55,7 @@ namespace p3ppc.TheAnswer
         //private FemcSlotChange _femcSlotChange = null!;
         private DngInitAegis _dngInitAegis = null!;
         private EnemyModelAegis _enemyModelAegis = null!;
+        //private WeaponTypes _weaponTypes = null!;
 
         public Mod(ModContext context)
         {
@@ -149,6 +150,9 @@ namespace p3ppc.TheAnswer
 
             _enemyModelAegis = new EnemyModelAegis();
             _enemyModelAegis.Hook(hooks);
+
+            //_weaponTypes = new WeaponTypes();
+            //_weaponTypes.Hook(hooks);
         }
 
 #pragma warning disable CS8618
