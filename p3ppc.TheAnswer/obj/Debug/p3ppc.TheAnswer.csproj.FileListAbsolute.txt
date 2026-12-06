@@ -1,0 +1,15 @@
+C:\Users\stewi\Documents\P5D\reloaded\Mods\p3ppc.TheAnswer\ModConfig.json
+C:\Users\stewi\Documents\P5D\reloaded\Mods\p3ppc.TheAnswer\p3ppc.TheAnswer.deps.json
+C:\Users\stewi\Documents\P5D\reloaded\Mods\p3ppc.TheAnswer\p3ppc.TheAnswer.dll
+C:\Users\stewi\Documents\P5D\reloaded\Mods\p3ppc.TheAnswer\p3ppc.TheAnswer.pdb
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.csproj.AssemblyReference.cache
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.AssemblyInfoInputs.cache
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.AssemblyInfo.cs
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.csproj.CoreCompileInputs.cache
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.sourcelink.json
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.Th.3E755BEE.Up2Date
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.dll
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\refint\p3ppc.TheAnswer.dll
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\p3ppc.TheAnswer.pdb
+C:\Users\stewi\Documents\P5D\P3P_TheAnswer\P3P-TheAnswer\p3ppc.TheAnswer\obj\Debug\ref\p3ppc.TheAnswer.dll
