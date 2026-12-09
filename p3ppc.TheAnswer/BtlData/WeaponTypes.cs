@@ -18,28 +18,18 @@ namespace p3ppc.TheAnswer.BtlData
         private Memory _memory;
         private IAsmHook _isTheAnswerSetHook;
         private GetCharEquipmentDelegate _getCharEquipmentHook;
-        private GetMultipleEquipDelegate _getMultipleEquipHook;
-        private SetMultipleEquipDelegate _setMultipleEquipHook;
-        private SetCharEquipmentDelegate _setCharEquipmentHook;
+        private GetWeaponTypeDelegate _getWeaponTypeHook;
         private FemcDelegate _femcHook;
         private IReverseWrapper<IsTheAnswerSetDelegate> _isTheAnswerSetReverseWrapper;
         private IReverseWrapper<GetCharEquipmentDelegate> _getCharEquipmentWrapper;
-        private IReverseWrapper<GetMultipleEquipDelegate> _getMultipleEquipWrapper;
-        private IReverseWrapper<SetMultipleEquipDelegate> _setMultipleEquipWrapper;
-        private IReverseWrapper<SetCharEquipmentDelegate> _setCharEquipmentWrapper;
+        private IReverseWrapper<GetWeaponTypeDelegate> _getWeaponTypeWrapper;
         private IReverseWrapper<FemcDelegate> _femcWrapper;
 
         [Function(CallingConventions.Microsoft)]
         private delegate short GetCharEquipmentDelegate(short charID, short type);
 
         [Function(CallingConventions.Microsoft)]
-        private delegate long GetMultipleEquipDelegate(short param_1);
-
-        [Function(CallingConventions.Microsoft)]
-        private delegate long SetMultipleEquipDelegate(short param_1, short param_2);
-
-        [Function(CallingConventions.Microsoft)]
-        private delegate void SetCharEquipmentDelegate(short charID, short type, short item);
+        private delegate short GetWeaponTypeDelegate(short type);
 
         [Function(CallingConventions.Microsoft)]
         private delegate bool FemcDelegate();
@@ -53,19 +43,9 @@ namespace p3ppc.TheAnswer.BtlData
                 _getCharEquipmentHook = hooks.CreateWrapper<GetCharEquipmentDelegate>(address, out _);
             });
 
-            Utils.SigScan("40 53 48 83 EC 20 48 0F BF D9 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 6B CB 38 8B 44 01 24 48 83 C4 20 5B C3", "GetMultipleEquip", address =>
+            Utils.SigScan("40 53 48 83 EC 20 48 0F BF D9 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B 05 ?? ?? ?? ?? 48 6B CB 38 8B 44 01 04 48 83 C4 20 5B C3", "GetWeaponType", address =>
             {
-                _getMultipleEquipHook = hooks.CreateWrapper<GetMultipleEquipDelegate>(address, out _);
-            });
-
-            Utils.SigScan("48 89 5C 24 ?? 57 48 83 EC 20 0F B7 F9 0F B7 DA 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? F6 05 ?? ?? ?? ?? ?? 74 0B 66 83 FB 01 75 05 BB ?? ?? ?? ?? 0F BF C3 48 8B 5C 24 ?? 83 C0 04 44 0F B6 C0 48 0F BF C7", "SetMultipleEquip", address =>
-            {
-                _setMultipleEquipHook = hooks.CreateWrapper<SetMultipleEquipDelegate>(address, out _);
-            });
-
-            Utils.SigScan("E8 ?? ?? ?? ?? 0F B7 CE E8 ?? ?? ?? ?? FE C8", "SetCharacterEquipment", address =>
-            {
-                _setCharEquipmentHook = hooks.CreateWrapper<SetCharEquipmentDelegate>(address, out _);
+                _getWeaponTypeHook = hooks.CreateWrapper<GetWeaponTypeDelegate>(address, out _);
             });
 
             Utils.SigScan("48 83 EC 28 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 0F B6 05 45 AD 10 03 C1 E8 07 48 83 C4 28 C3", "IsFemc", address =>
@@ -73,7 +53,7 @@ namespace p3ppc.TheAnswer.BtlData
                 _femcHook = hooks.CreateWrapper<FemcDelegate>(address, out _);
             });
 
-            Utils.SigScan("E8 ?? ?? ?? ?? 85 C0 0F 94 D0 04 08 48 83 C4 20 5B C3 48 8B 1D ?? ?? ?? ??", "WeaponTypes", address =>
+            Utils.SigScan("E8 ?? ?? ?? ?? 85 C0 0F 94 D0 04 08 48 83 C4 20 5B C3 48 8B 1D ?? ?? ?? ??", "AttackTypes", address =>
             {
                 string[] asm =
                 {
@@ -81,27 +61,26 @@ namespace p3ppc.TheAnswer.BtlData
                     $"{hooks.Utilities.GetAbsoluteCallMnemonics(_femcHook, out _femcWrapper)}",
                     "test eax, eax",
                     "je makotoWeapon",
-                    "mov ecx, 0x63",
+                    "mov ecx, 1",
                     "xor edx, edx",
                     $"{hooks.Utilities.GetAbsoluteCallMnemonics(_getCharEquipmentHook, out _getCharEquipmentWrapper)}",
-                    "mov ecx, eax",
-                    $"{hooks.Utilities.GetAbsoluteCallMnemonics(_getMultipleEquipHook, out _getMultipleEquipWrapper)}",
-                    "mov ecx, [rax + 4]",
-                    "cmp ecx, 0x10000",
+                    "movzx ecx, ax",
+                    $"{hooks.Utilities.GetAbsoluteCallMnemonics(_getWeaponTypeHook, out _getWeaponTypeWrapper)}",
+                    "cmp eax, 0x10000",
                     "je femcWeapon",
-                    "cmp ecx, 0x100",
+                    "cmp eax, 0x100",
                     "je femcWeapon",
-                    "cmp ecx, 0x4000",
+                    "cmp eax, 0x4000",
                     "je gunWeapon",
-                    "cmp ecx, 0x40",
+                    "cmp eax, 0x40",
                     "je gunWeapon",
                     "label femcWeapon",
-                    "mov al, 8",
+                    "mov eax, 8",
                     "add rsp, 0x20",
                     "pop rbx",
                     $"{hooks.Utilities.GetAbsoluteJumpMnemonics(address + 17, true)}",
                     "label gunWeapon",
-                    "mov al, 7",
+                    "mov eax, 7",
                     "add rsp, 0x20",
                     "pop rbx",
                     $"{hooks.Utilities.GetAbsoluteJumpMnemonics(address + 17, true)}",
@@ -109,24 +88,23 @@ namespace p3ppc.TheAnswer.BtlData
                     "mov ecx, 1",
                     "xor edx, edx",
                     $"{hooks.Utilities.GetAbsoluteCallMnemonics(_getCharEquipmentHook, out _getCharEquipmentWrapper)}",
-                    "mov ecx, eax",
-                    $"{hooks.Utilities.GetAbsoluteCallMnemonics(_getMultipleEquipHook, out _getMultipleEquipWrapper)}",
-                    "mov ecx, [rax + 4]",
-                    "cmp ecx, 0x200",
+                    "movzx ecx, ax",
+                    $"{hooks.Utilities.GetAbsoluteCallMnemonics(_getWeaponTypeHook, out _getWeaponTypeWrapper)}",
+                    "cmp eax, 0x200",
                     "je oneHandWeapon",
-                    "cmp ecx, 2",
+                    "cmp eax, 2",
                     "je oneHandWeapon",
-                    "cmp ecx, 0x4000",
+                    "cmp eax, 0x4000",
                     "je gunWeapon2",
-                    "cmp ecx, 0x40",
+                    "cmp eax, 0x40",
                     "je gunWeapon2",
                     "label oneHandWeapon",
-                    "mov al, 0",
+                    "mov eax, 0",
                     "add rsp, 0x20",
                     "pop rbx",
                     $"{hooks.Utilities.GetAbsoluteJumpMnemonics(address + 17, true)}",
                     "label gunWeapon2",
-                    "mov al, 7",
+                    "mov eax, 7",
                     "add rsp, 0x20",
                     "pop rbx",
                     $"{hooks.Utilities.GetAbsoluteJumpMnemonics(address + 17, true)}"
