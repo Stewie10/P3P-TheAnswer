@@ -273,34 +273,34 @@ namespace p3ppc.TheAnswer.Calendar
             work = (GojituDrawWork*)gojituPartsTask->workData;
             getDay = (int)work;
 
-            if (getDay == 0)
+            switch (getDay)
             {
-                work->sprFile = _loadSprHook("camp/AGS_dayparts.spr");
-                work->state = 1;
-            }
-            else if (getDay == 1)
-            {
-                eveningFlag = _eveningFlagHook(work->sprFile);
-                if (eveningFlag)
-                {
-                    work->state = 2;
-                }
-            }
-            else if (getDay == 2)
-            {
-                getDay = _getDayHook();
-                work->month = getDay;
-                work->day = getDay;
-                getTime = _getTimeHook();
-                work->time = getTime & 0xFF;
-                getDay = _renderRelatedHook();
-                var6 = DrawWorkRelated((GojituDrawWork*)getDay);
-                if (var6 != 0)
-                {
-                    RenderAegisDayParts(gojituPartsTask, work->month, work->day, work->time);
+                case 0:
+                    work->sprFile = _loadSprHook("camp/AGS_dayparts.spr");
+                    work->state = 1;
+                    break;
+                case 1:
+                    eveningFlag = _eveningFlagHook(work->sprFile);
+                    if (eveningFlag)
+                    {
+                        work->state = 2;
+                    }
+                    break;
+                case 2:
+                    getDay = _getDayHook();
+                    work->month = getDay;
+                    work->day = getDay;
+                    getTime = _getTimeHook();
+                    work->time = getTime & 0xFF;
                     getDay = _renderRelatedHook();
-                    DrawWorkRelated((GojituDrawWork*)getDay);
-                }
+                    var6 = DrawWorkRelated((GojituDrawWork*)getDay);
+                    if (var6 != 0)
+                    {
+                        RenderAegisDayParts(gojituPartsTask, work->month, work->day, work->time);
+                        getDay = _renderRelatedHook();
+                        DrawWorkRelated((GojituDrawWork*)getDay);
+                    }
+                    break;       
             }
             return (void*)KWLNTASK_CONTINUE;
         }
