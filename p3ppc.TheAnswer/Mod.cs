@@ -3,6 +3,7 @@ using p3ppc.TheAnswer.Calendar;
 using p3ppc.TheAnswer.Character;
 using p3ppc.TheAnswer.Configuration;
 using p3ppc.TheAnswer.Dungeon;
+using p3ppc.TheAnswer.FlowScript;
 using p3ppc.TheAnswer.SaveData;
 using p3ppc.TheAnswer.TblFiles;
 using p3ppc.TheAnswer.Template;
@@ -38,7 +39,7 @@ namespace p3ppc.TheAnswer
         private EncountBgm _encountBgm = null!;
         private PartyMemberInfo _partyMemberInfo = null!;
         private CharacterFModels _characterFModelsInfo = null!;
-        //private IsTheAnswerFlow _isTheAnswerFlow = null!;
+        private IsTheAnswerFlow _isTheAnswerFlow = null!;
         private SchedulerAegis _schedulerAegis = null!;
         private PartyAegis _partyAegis = null!;
         private BattlePackAegis _battlePackAegis = null!;
@@ -102,8 +103,8 @@ namespace p3ppc.TheAnswer
             _characterFModelsInfo = new CharacterFModels();
             _characterFModelsInfo.Hook(hooks);
 
-            //_isTheAnswerFlow = new IsTheAnswerFlow();
-            //_isTheAnswerFlow.Hook(hooks);
+            _isTheAnswerFlow = new IsTheAnswerFlow();
+            _isTheAnswerFlow.Hook(hooks);
 
             _schedulerAegis = new SchedulerAegis();
             _schedulerAegis.Hook(hooks);

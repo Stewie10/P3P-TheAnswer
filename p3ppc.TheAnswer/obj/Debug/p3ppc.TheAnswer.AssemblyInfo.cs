@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("p3ppc.TheAnswer")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c91b78303f33e3b5074a2634b06f714e038b7f0a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3378ed9079be7e262883e538b4555cdb39a93a74")]
 [assembly: System.Reflection.AssemblyProductAttribute("p3ppc.TheAnswer")]
 [assembly: System.Reflection.AssemblyTitleAttribute("p3ppc.TheAnswer")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
